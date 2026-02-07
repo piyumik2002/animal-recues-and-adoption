@@ -16,6 +16,10 @@ const Login = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password })
       });
+      //data huwamaru karanne mee fetch eka use karal
+      //method: "POST": මෙයින් කියන්නේ අපි දත්ත "යවනවා" (Send) කියන එකයි
+      //headers: අපි යවන්නේ JSON වර්ගයේ දත්ත බව හඳුන්වා දෙනවා.
+      //body: JSON.stringify({ email, password }): පරිශීලකයා ටයිප් කළ Email සහ Password එක JSON එකක් බවට හරවා Backend එකට යවනවා.
 
       const data = await response.json();
 

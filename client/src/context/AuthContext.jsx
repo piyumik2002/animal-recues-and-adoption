@@ -5,7 +5,7 @@ const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
 
-  // කලින් ලොග් වී ඇත්නම් එය ලබාගැනීම
+  // කලින් ලොග් වී ඇත්නම් එය ලබාගැනීම    
   useEffect(() => {
     const savedUser = localStorage.getItem('loggedUser');
     if (savedUser) setUser(JSON.parse(savedUser));
