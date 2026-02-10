@@ -3,29 +3,25 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const Login = () => {
-  const [email, setEmail] = useState(''); //useState,login page ekata dena email password thawakalikawa mathak thaba genima 
+  const [email, setEmail] = useState(''); 
   const [password, setPassword] = useState('');
   const { login } = useAuth();
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
-    e.preventDefault(); //submit karana wita refresh wima walakwanawa
+    e.preventDefault(); 
     try {
       const response = await fetch("http://localhost:5000/api/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password })
       });
-      //data huwamaru karanne mee fetch eka use karal
-      //method: "POST": මෙයින් කියන්නේ අපි දත්ත "යවනවා" (Send) කියන එකයි
-      //headers: අපි යවන්නේ JSON වර්ගයේ දත්ත බව හඳුන්වා දෙනවා.
-      //body: JSON.stringify({ email, password }): පරිශීලකයා ටයිප් කළ Email සහ Password එක JSON එකක් බවට හරවා Backend එකට යවනවා.
-
+      
       const data = await response.json();
 
       if (response.ok) {
         alert("Login Successful!");
-        login(data); //laba dena response eka hrinm context eke save karagnnwa
+        login(data); 
         
         setEmail('');
         setPassword('');
@@ -52,11 +48,11 @@ const Login = () => {
             <label style={authStyles.label}>Email</label>
             <input 
               type="email" 
-              value={email} // value එක එකතු කිරීමෙන් form එක reset වීම සහතික වේalert("Server error!");
+              value={email} 
               placeholder="enter email" 
               style={authStyles.input} 
               required
-              onChange={(e) => setEmail(e.target.value)}//api akuru type karana wita eka argen kalin kiypu useState ekata denawa
+              onChange={(e) => setEmail(e.target.value)}
               autoComplete="new-password"
             />
           </div>
@@ -64,7 +60,7 @@ const Login = () => {
             <label style={authStyles.label}>Password</label>
             <input 
               type="password" 
-              value={password} // value එක එකතු කිරීමෙන් form එක reset වීම සහතික වේ
+              value={password} 
               placeholder="enter password" 
               style={authStyles.input} 
               required
@@ -86,8 +82,7 @@ const Login = () => {
   );
 };
 
-// --- Styles (CSS-in-JS) ---
-// 👇 මෙතන තිබුණු වැරදි අකුරු ටික අයින් කළා
+
 const authStyles = {
   fullPage: {
     
@@ -120,7 +115,7 @@ const authStyles = {
   primaryBtn: {
     width: '100%',
     padding: '14px',
-    backgroundColor: '#f59e0b', // තැඹිලි පැහැති button එක
+    backgroundColor: '#f59e0b', 
     color: 'white',
     border: 'none',
     borderRadius: '10px',

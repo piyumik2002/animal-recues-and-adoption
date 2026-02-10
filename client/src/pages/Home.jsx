@@ -27,7 +27,7 @@ const Home = () => {
 
   return (
     <div style={styles.pageContainer}>
-      {/* 1. Hero Section */}
+      
       <div style={{
         ...styles.heroSection,
         margin: isMobile ? '70px 20px 20px' : '30px 90px 40px', 
@@ -89,7 +89,7 @@ const Home = () => {
   );
 };
 
-// --- CSS Styles ---
+
 const styles = {
   pageContainer: {
     minHeight: '100vh',
@@ -118,9 +118,9 @@ const styles = {
     display: 'flex', 
     justifyContent: 'center', 
     gap: '20px', 
-    padding: '0 20px 80px', // Footer එකට උඩින් හිඩැසක් තැබීමට
+    padding: '0 20px 80px', 
     flexWrap: 'wrap',
-    flex: 1 // අන්තර්ගතය අඩු පිටුවලත් Footer එක පහළම තබා ගැනීමට
+    flex: 1 
   },
   featureBox: {
     backgroundColor: '#f4f7c9',
@@ -136,7 +136,7 @@ const styles = {
   featureTitle: { fontSize: '20px', fontWeight: 'bold', color: '#111827', marginBottom: '10px' },
   featureText: { color: '#4b5563', fontSize: '15px', lineHeight: '1.5' },
 
-  // --- Footer Styles ---
+  
   footer: {
     backgroundColor: '#111827',
     color: '#d1d5db',

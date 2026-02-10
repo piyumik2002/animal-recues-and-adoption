@@ -6,7 +6,7 @@ const Navbar = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   
-  // 📱 Mobile මෙනු එක පාලනය කිරීමට සහ තිරයේ පළල මැනීමට State භාවිතා කරයි
+  
   const [isOpen, setIsOpen] = useState(false);
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 
@@ -28,7 +28,7 @@ const Navbar = () => {
     <nav className="navbar" style={styles.navbar}>
       <h2 className="logo" style={styles.logo}>Animal Rescue</h2>
 
-      {/* 🍔 Hamburger Icon - මෙය පෙනෙන්නේ Mobile එකේදී පමණි */}
+    
       {isMobile && (
         <div style={styles.hamburger} onClick={() => setIsOpen(!isOpen)}>
           <div style={isOpen ? styles.bar1_open : styles.bar}></div>
@@ -63,7 +63,7 @@ const Navbar = () => {
   );
 };
 
-// ඔබ ලබාදුන් මුල් Style එකම භාවිතා කර ඇත
+
 const navLinkButtonStyle = {
   background: 'none',
   border: 'none',
@@ -74,14 +74,14 @@ const navLinkButtonStyle = {
   textDecoration: 'none'
 };
 
-// --- ✨ Responsive Inline Styles (කිසිදු පවතින Style එකක් වෙනස් නොකර එකතු කරන ලදී) ---
+
 const styles = {
   navbar: {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
     padding: '30px 30px',
-    backgroundColor: '#003366', // Navbar පසුබිම් වර්ණය (ඔබේ කැමැත්ත පරිදි වෙනස් කරන්න)
+    backgroundColor: '#003366', 
     color: 'white',
     position: 'sticky',
     top: 0,
@@ -106,7 +106,7 @@ const styles = {
     color: 'white',
     textDecoration: 'none'
   },
-  // 📱 Mobile Styles
+  
   navLinksMobileClosed: {
     display: 'none'
   },

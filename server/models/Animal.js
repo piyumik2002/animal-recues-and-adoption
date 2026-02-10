@@ -7,8 +7,8 @@ const animalSchema = new mongoose.Schema({
   age: { type: String },
   description: { type: String },
   contact: { type: String },
-  district: { type: String, required: true }, // 👈 මෙම පේළිය අනිවාර්යයෙන්ම තිබිය යුතුයි
-  town: { type: String, required: true },     // 👈 මෙම පේළිය අනිවාර්යයෙන්ම තිබිය යුතුයි
+  district: { type: String, required: true }, 
+  town: { type: String, required: true },     
   image: { type: String },
   postedBy: { type: String },
   createdAt: { type: Date, default: Date.now }

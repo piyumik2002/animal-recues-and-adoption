@@ -8,7 +8,7 @@ const AnimalDetails = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // සර්වර් එකෙන් සියලුම සතුන්ගේ දත්ත ගෙන අදාළ ID එක ඇති සතා සොයා ගැනීම
+
     fetch(`http://localhost:5000/api/animals`)
       .then(res => res.json())
       .then(data => {
@@ -25,21 +25,21 @@ const AnimalDetails = () => {
   if (loading) return <div style={styles.loading}>Loading Details...</div>;
   if (!animal) return <div style={styles.loading}>Details not found!</div>;
 
-  // ✅ WhatsApp හරහා සම්බන්ධ වීමට Link එක සෑදීම
+
   const handleWhatsAppChat = () => {
     if (!animal.contact) {
       alert("Contact number not available!");
       return;
     }
 
-    // ශ්‍රී ලංකාවේ අංකයක් නම් (07...) මුලට 94 එකතු කිරීම
+    
     let formattedNumber = animal.contact.trim().replace(/^0/, '94');
     
-    // ස්වයංක්‍රීයව ලියැවෙන පණිවිඩය
+  
     const message = `Hello, I saw your post about the ${animal.breed || animal.species} in ${animal.town} on the Pet Adoption App. Is it still available?`;
     const whatsappUrl = `https://wa.me/${formattedNumber}?text=${encodeURIComponent(message)}`;
 
-    // WhatsApp Web හෝ App එක අලුත් Tab එකක විවෘත කිරීම
+    
     window.open(whatsappUrl, '_blank');
   };
 
@@ -47,7 +47,7 @@ const AnimalDetails = () => {
     <div style={styles.pageWrapper}>
       <div style={styles.container}>
         
-        {/* 📸 සතාගේ පින්තූරය */}
+        
         <div style={styles.imageCard}>
           <img 
             src={`http://localhost:5000/uploads/${animal.image}`} 
@@ -57,7 +57,7 @@ const AnimalDetails = () => {
           />
         </div>
 
-        {/* 🐾 සතාගේ ප්‍රධාන විස්තර (Animal Info) */}
+      
         <div style={styles.detailsCard}>
           <h1 style={styles.animalTitle}>{animal.breed || animal.species}</h1>
           <span style={styles.statusBadge}>{animal.condition}</span>
@@ -75,7 +75,7 @@ const AnimalDetails = () => {
           </div>
         </div>
 
-        {/* 👤 අයිතිකරුගේ විස්තර සහ සන්නිවේදන බොත්තම් */}
+        
         <div style={styles.ownerCard}>
           <h3 style={styles.sectionTitleWhite}>Contact Information</h3>
           <div style={styles.ownerInfo}>
@@ -84,19 +84,19 @@ const AnimalDetails = () => {
           </div>
           
           <div style={styles.buttonGroup}>
-            {/* 📞 Call Button */}
+            
             <a href={`tel:${animal.contact}`} style={styles.callBtn}>
                <span style={{marginRight: '10px'}}>📞</span> Call Owner Now
             </a>
 
-            {/* 💬 WhatsApp Button */}
+            
             <button onClick={handleWhatsAppChat} style={styles.whatsappBtn}>
               <span style={{marginRight: '10px'}}>💬</span> Contact via WhatsApp
             </button>
           </div>
         </div>
 
-        {/* ⬅️ පිටුවේ පහළින්ම ඇති Back බොත්තම */}
+      
         <div style={{textAlign: 'center', marginTop: '30px'}}>
             <button onClick={() => navigate('/adopt')} style={styles.backBtn}>
               ⬅ Back to Adopt Page
@@ -108,7 +108,7 @@ const AnimalDetails = () => {
   );
 };
 
-// --- ✨ CSS Styles ---
+
 const styles = {
   pageWrapper: { backgroundColor: '#bbd6f2', minHeight: '100vh', padding: '30px 20px 60px' },
   container: { maxWidth: '800px', margin: '0 auto' },

@@ -40,10 +40,10 @@ const AddAnimal = () => {
   ];
 
   const handleImageChange = (e) => {
-    const file = e.target.files[0];//user select karagnn file athrin palamuwenna check karanna
+    const file = e.target.files[0];
     if (file) {
-      setImage(file);//thoragth file eka thwakalikaw thenpath karanawa
-      setPreview(URL.createObjectURL(file)); //pinthuraya pennana eka thama kranne..pinthuraya sadaha thawakalika link ekakuth sadanwa
+      setImage(file);
+      setPreview(URL.createObjectURL(file)); 
     }
   };
 
@@ -54,16 +54,15 @@ const AddAnimal = () => {
       return;
     }
 
-    // 🐾 FormData සෑදීම සහ දත්ත ඇතුළත් කිරීම
-    const data = new FormData(); //akuru withrak backend  ekata yanwanwanm json format ek use krnwa,,mehidi pinthurth ywan nisa formData use karanwa    data.append('image', image); 
+    const data = new FormData();  
     data.append('species', formData.species);
     data.append('breed', formData.breed);
     data.append('condition', formData.condition);
     data.append('age', formData.age);
     data.append('description', formData.description);
     data.append('contact', formData.contact);
-    data.append('district', formData.district); // 📍 District එක යන බව තහවුරු කරයි
-    data.append('town', formData.town);         // 📍 Town එක යන බව තහවුරු කරයි
+    data.append('district', formData.district); 
+    data.append('town', formData.town);       
     data.append('image',image);
     data.append('postedBy', user?.userName || "Anonymous");
 
@@ -199,8 +198,8 @@ const AddAnimal = () => {
             <div style={styles.inputGroup}>
               <label style={styles.labelStyle}>Town</label>
               <select
-                value={formData.town}//setFormdata magin daththa sahith mulu object ekam newatha satte ekaka save kranwa 
-                onChange={(e) => setFormData({...formData, town: e.target.value})} //e.target value eka magin input box eka thula liya athii sampurna wachna mein laba gnnwa,,,form data magin ema object eka thuala athi daththa nomakaa elesama thaba gnnwa town ek athule
+                value={formData.town}
+                onChange={(e) => setFormData({...formData, town: e.target.value})} 
                 style={styles.input}
                 required
               >
@@ -251,4 +250,3 @@ const styles = {
 };
 
 export default AddAnimal;
-//react waldi array ekaka thiyena data ekin eka argena penwimat map kiyana eka use karal thiyenwa

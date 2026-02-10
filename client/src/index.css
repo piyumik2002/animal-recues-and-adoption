@@ -68,13 +68,13 @@ button:focus-visible {
 }
 */
 
-/* සියලුම පින්තූර responsive කරයි */
+
 img {
   max-width: 100%;
   height: auto;
 }
 
-/* මුළු ඇප් එකේම අකුරු ප්‍රමාණය තිරයට අනුව හැඩගැසීම */
+
 html {
   font-size: 16px;
 }
@@ -89,42 +89,40 @@ html {
 body {
   font-family: Arial, sans-serif;
   margin: 0px;
-  padding-top: 0px; /* Navbar එකේ උස අනුව මෙය සකස් කරගන්න */
+  padding-top: 0px; 
   
-  /* 🖼️ Background Image එක ඇතුළත් කිරීම */
-  /* පින්තූරය public folder එකේ තියෙනවා නම් පහත විදිහට ලියන්න */
+  
   background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("/240121434_10223113198436576_240774006734991731_n.jpeg");
   
-  /* පින්තූරය Screen එකට ගැලපෙන විදිහට සකස් කිරීම */
-  background-size: cover;        /* මුළු screen එකම පින්තූරයෙන් වැසේ */
-  background-position: center;  /* පින්තූරය මැදට ගනී */
-  background-attachment: fixed; /* Scroll කරනකොට පින්තූරය නොසෙල්වී පවතී */
-  background-repeat: no-repeat; /* පින්තූරය repeat වීම වළක්වයි */
+  
+  background-size: cover;        
+  background-position: center;  
+  background-attachment: fixed; 
+  background-repeat: no-repeat; 
   
   min-height: 100vh;
 }
 
-/* මුළු Navbar එකම එක පේළියක තබා ගැනීමට */
-/* Navbar එක සම්පූර්ණ පළලට සහ එකම පේළියකට ගැනීම */
+
 
 .navbar {
    display: flex;
-  justify-content: space-between; /* Logo වමට සහ Links දකුණට තල්ලු කරයි */
-  align-items: center;           /* සිරස් අතට මැදට (center) කරයි */
-  background: #093f8c;           /* ඔයාගේ image එකේ තියෙන තද නිල්/කළු පාට */
-  padding: 30px 60px;            /* දෙපැත්තෙන් ලස්සනට ඉඩ තැබුවා */
+  justify-content: space-between; 
+  align-items: center;           
+  background: #093f8c;          
+  padding: 30px 60px;            
 
-  /* අත්‍යවශ්‍ය කොටස */
-  position: fixed;      /* Navbar එක scroll වීම නතර කරයි */
-  top: 0;               /* ඉහළටම කරයි */
-  left: 0;              /* වම් කෙළවරටම කරයි */
-  width: 100%;          /* සම්පූර්ණ පළල ලබා දෙයි */
-  z-index: 1000;        /* අන්තර්ගතයට වඩා Navbar එක උඩින් තබයි */
+  
+  position: fixed;      
+  top: 0;               
+  left: 0;              
+  width: 100%;         
+  z-index: 1000;        
   box-sizing: border-box;
 }
-/* Animal Rescue Logo එක */
+
 .logo {
-  color: #facc15;                /* කහ පාට */
+  color: #facc15;                
   margin: 0;
   font-size: 24px;
   font-weight: bold;

@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 
 const Register = () => {
   const [formData, setFormData] = useState({ userName: '', email: '', password: '' });
-  const navigate = useNavigate();  //meka react router kiyana laibarary eka use karal page athara huwamaru wenn use karanwa
+  const navigate = useNavigate();  
 
   const handleRegister = async (e) => {
     e.preventDefault();
@@ -18,7 +18,6 @@ const Register = () => {
 
       if (response.ok) {
         alert("Registration Successful!");
-        // සාර්ථක වූ පසු Form එක හිස් කිරීම
         setFormData({ userName: '', email: '', password: '' });
         navigate('/login');
       } else {
@@ -26,7 +25,7 @@ const Register = () => {
       }
     } catch (error) {
       console.error("Error:", error);
-      alert("Backend එකට සම්බන්ධ විය නොහැක!");
+      alert("Backend server error! Please try again later.");
     }
   };
 
@@ -41,11 +40,10 @@ const Register = () => {
             <label style={authStyles.label}>User Name</label>
             <input 
               type="text" 
-              // ✅ වැදගත්: value එක එකතු කිරීමෙන් Logout වූ පසු දත්ත මැකී යයි
-              value={formData.userName} //input eke warthamana agy pennanwa
+              value={formData.userName} 
               placeholder="Enter name" 
               style={authStyles.input} 
-              required //form eke inputt karana then hiswa thiyenn be
+              required
               onChange={(e) => setFormData({...formData, userName: e.target.value})}
               autoComplete="new-password"
             />
@@ -54,7 +52,6 @@ const Register = () => {
             <label style={authStyles.label}>Email Address</label>
             <input 
               type="email" 
-              // ✅ value එක සම්බන්ධ කිරීම
               value={formData.email}
               placeholder="Enter email" 
               style={authStyles.input} 
@@ -67,7 +64,6 @@ const Register = () => {
             <label style={authStyles.label}>Password</label>
             <input 
               type="password" 
-              // ✅ value එක සම්බන්ධ කිරීම
               value={formData.password}
               placeholder="Enter password" 
               style={authStyles.input} 
@@ -87,7 +83,7 @@ const Register = () => {
   );
 };
 
-// Styles (පින්තූරයේ අයුරින්ම පවතිනු ඇත)
+
 const authStyles = {
   fullPage: {
    

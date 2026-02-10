@@ -13,9 +13,8 @@ const app = express();
 // Middleware
 app.use(express.json());
 
-app.use(cors()); // Frontend එකට සර්වර් එක සමඟ සම්බන්ධ වීමට අවසර දීම
+app.use(cors()); 
 
-// 📸 1. පින්තූර Upload කිරීම සඳහා Multer සැකසුම්
 const storage = multer.diskStorage({
   destination: './uploads/', 
   filename: (req, file, cb) => {
@@ -25,15 +24,15 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage: storage });
 
-// 📂 2. Uploads folder එක වෙබ් එකේ පෙන්වීමට හැකිවන පරිදි පත් කිරීමapp.use('/uploads', express.static('uploads'));
+
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// MongoDB සම්බන්ධ කිරීම
+
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB Connected"))
   .catch(err => console.error("Database connection error:", err));
 
-// --- 1. Register API ---
+
 app.post('/api/register', async (req, res) => {
   try {
     const { userName, email, password } = req.body;
@@ -61,15 +60,15 @@ app.post('/api/login', async (req, res) => {
   }
 });
 
-// --- 3. Animal Post API ---
-// --- 3. Animal Post API (නිවැරදි කළ ආකාරය) ---
+//  Animal Post API 
+
 app.post('/api/animals', upload.single('image'), async (req, res) => {
   try {
     const { species, breed, condition, age, description, contact, postedBy, district, town } = req.body;
     
     const newAnimal = new Animal({
       species, breed, condition, age, description, contact, postedBy, district, town,
-      // ⬇️ req.file.filename මගින් Multer ලබාදෙන නම ගබඩා කරයි
+      
       image: req.file ? req.file.filename : "" 
     });
 
@@ -92,12 +91,12 @@ app.get('/api/animals', async (req, res) => {
   }
 });
 
-// --- 5. 🗑️ Delete Animal API (නිවැරදි කළ කොටස) ---
+  //Delete Animal API
 app.delete('/api/animals/:id', async (req, res) => {
   try {
     const { id } = req.params;
 
-    // එවන ලද ID එක MongoDB ID එකක්දැයි පරීක්ෂා කිරීම (Validation)
+  
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({ error: "Invalid Animal ID format" });
     }

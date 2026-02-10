@@ -8,7 +8,7 @@ const AdoptAnimal = () => {
 
   const [animals, setAnimals] = useState([]); 
   const [filteredAnimals, setFilteredAnimals] = useState([]); 
-  const [windowWidth, setWindowWidth] = useState(window.innerWidth); // 📱 තිරයේ පළල මැනීම
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth); 
 
   const [filters, setFilters] = useState({
     species: '',
@@ -21,7 +21,6 @@ const AdoptAnimal = () => {
   const towns = ["Colombo 1-15", "Dehiwala", "Mount Lavinia", "Moratuwa", "Kaduwela", "Maharagama", "Kesbewa", "Kolonnawa", "Negombo", "Gampaha", "Veyangoda", "Wattala", "Ja-Ela", "Kadawatha", "Kelaniya", "Kiribathgoda", "Kandy", "Peradeniya", "Gampola", "Nawalapitiya", "Matale", "Dambulla", "Sigiriya", "Galle", "Hikkaduwa", "Karapitiya", "Matara", "Akuressa", "Weligama", "Hambantota", "Tangalle", "Jaffna", "Chunnakam", "Chavakachcheri", "Kilinochchi", "Mannar", "Vavuniya", "Mullaitivu", "Batticaloa", "Kattankudy", "Eravur", "Trincomalee", "Ampara", "Kalmunai", "Kurunegala", "Kuliyapitiya", "Pannala", "Puttalam", "Chilaw", "Marawila", "Anuradhapura", "Mihintale", "Polonnaruwa", "Kaduruwela", "Badulla", "Bandarawela", "Hali-Ela", "Ratnapura", "Balangoda", "Embilipitiya", "Kegalle", "Mawanella", "Warakapola"];
 
   useEffect(() => {
-    // තිරය Resize කරන විට පළල Update කිරීම
     const handleResize = () => setWindowWidth(window.innerWidth);
     window.addEventListener('resize', handleResize);
 
@@ -76,7 +75,7 @@ const AdoptAnimal = () => {
     }
   };
 
-  const isMobile = windowWidth <= 768; // Mobile ද නැද්ද කියා තීරණය කිරීම
+  const isMobile = windowWidth <= 768; 
 
   return (
     <div style={styles.pageWrapper}>
@@ -181,7 +180,6 @@ const AdoptAnimal = () => {
   );
 };
 
-// --- ✨ CSS Styles (Updated for Responsiveness) ---10px 30px 60px
 const styles = {
   pageWrapper: { backgroundColor: 'rgb(183, 207, 231)', minHeight: '100vh' },
   headerSection: { textAlign: 'center', backgroundColor: '#bac0d9', borderBottom: '10px solid #e5e7eb' },
