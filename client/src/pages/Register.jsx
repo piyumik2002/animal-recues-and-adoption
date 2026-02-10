@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 
 const Register = () => {
   const [formData, setFormData] = useState({ userName: '', email: '', password: '' });
-  const navigate = useNavigate();
+  const navigate = useNavigate();  //meka react router kiyana laibarary eka use karal page athara huwamaru wenn use karanwa
 
   const handleRegister = async (e) => {
     e.preventDefault();

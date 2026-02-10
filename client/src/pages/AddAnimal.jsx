@@ -111,7 +111,7 @@ const AddAnimal = () => {
               <label style={styles.labelStyle}>Breed</label>
               <input 
                 type="text" 
-                placeholder="e.g. Normal" 
+                placeholder="e.g. Local" 
                 style={styles.input} 
                 value={formData.breed}
                 onChange={(e) => setFormData({...formData, breed: e.target.value})} 
@@ -163,7 +163,7 @@ const AddAnimal = () => {
           
           <div style={styles.inputRow}>
             <div style={styles.inputGroup}>
-              <label style={styles.labelStyle}>Your Name (Logged in as)</label>
+              <label style={styles.labelStyle}>Your Name</label>
               <input 
                 type="text" 
                 style={{...styles.input, backgroundColor: '#f3f4f6'}} 
